@@ -1,97 +1,259 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# User Authentication App
 
-# Getting Started
+A React Native CLI application with complete user authentication functionality including Login, Signup, and Home screens. The app uses React Context API for state management and AsyncStorage for persistent authentication.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+### Core Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+1. **Authentication Context**
+   - Global authentication state management using React Context API
+   - Login, Signup, and Logout functionality
+   - User state persistence across app restarts
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+2. **Login Screen**
+   - Email and password input fields
+   - Email format validation
+   - Error handling for invalid credentials
+   - Navigation to Signup screen
+   - Loading states during authentication
 
-```sh
-# Using npm
-npm start
+3. **Signup Screen**
+   - Name, email, and password input fields
+   - Form validation (required fields, email format, password length)
+   - Error messages for validation failures
+   - Navigation to Login screen
+   - Automatic login after successful signup
 
-# OR using Yarn
-yarn start
+4. **Home Screen**
+   - Displays logged-in user's name and email
+   - Logout functionality with confirmation dialog
+   - Clean, modern UI design
+
+5. **Authentication Persistence**
+   - Uses AsyncStorage to persist user session
+   - User remains logged in after app restart
+   - Automatic session restoration on app launch
+
+6. **Navigation**
+   - React Navigation implementation
+   - Stack navigation between screens
+   - Conditional navigation based on authentication state
+
+### Bonus Features
+
+- **Password Visibility Toggle**: Eye icon button to show/hide password text in both Login and Signup screens
+
+## Tech Stack
+
+- **React Native** (0.83.1)
+- **React Navigation** (v7)
+- **AsyncStorage** (@react-native-async-storage/async-storage)
+- **TypeScript**
+- **React Context API**
+
+## Project Structure
+
+```
+UserAuthenticationApp/
+├── App.tsx                 # Main app component with navigation
+├── context/
+│   └── AuthContext.tsx    # Authentication context and provider
+├── hooks/
+│   └── useAuth.ts         # Custom hook for accessing auth context
+├── screens/
+│   ├── LoginScreen.tsx    # Login screen component
+│   ├── SignupScreen.tsx   # Signup screen component
+│   └── HomeScreen.tsx     # Home screen component
+├── types/
+│   └── index.ts           # TypeScript type definitions
+├── package.json
+├── tsconfig.json
+├── babel.config.js
+└── README.md
 ```
 
-## Step 2: Build and run your app
+## Prerequisites
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Before you begin, ensure you have the following installed:
+
+- **Node.js** (>= 20)
+- **React Native CLI**
+- **Android Studio** (for Android development)
+- **Xcode** (for iOS development - macOS only)
+- **Java Development Kit (JDK)** (for Android)
+- **CocoaPods** (for iOS)
+
+## Installation
+
+## Installation
+
+The project is already set up with all native Android and iOS folders. Follow these steps:
+
+1. **Install dependencies** (if not already installed):
+   ```bash
+   npm install
+   ```
+
+2. **For iOS** (macOS only):
+   ```bash
+   cd ios
+   pod install
+   cd ..
+   ```
+
+That's it! The project is ready to run.
+
+## Running the App
 
 ### Android
 
-```sh
-# Using npm
-npm run android
+1. Start an Android emulator or connect a physical Android device
+2. Run the app:
+   ```bash
+   npm run android
+   ```
 
-# OR using Yarn
-yarn android
+### iOS (macOS only)
+
+1. Start an iOS simulator or connect a physical iOS device
+2. Run the app:
+   ```bash
+   npm run ios
+   ```
+
+### Start Metro Bundler
+
+To start the Metro bundler separately:
+```bash
+npm start
 ```
 
-### iOS
+## Usage
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+### Creating an Account
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+1. Launch the app
+2. You'll see the Login screen
+3. Tap "Sign Up" to navigate to the Signup screen
+4. Fill in your name, email, and password (minimum 6 characters)
+5. Tap "Sign Up" to create your account
+6. You'll be automatically logged in and redirected to the Home screen
 
-```sh
-bundle install
-```
+### Logging In
 
-Then, and every time you update your native dependencies, run:
+1. On the Login screen, enter your email and password
+2. Tap "Login"
+3. If credentials are correct, you'll be redirected to the Home screen
 
-```sh
-bundle exec pod install
-```
+### Logging Out
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+1. On the Home screen, tap the "Logout" button
+2. Confirm the logout action
+3. You'll be redirected back to the Login screen
 
-```sh
-# Using npm
-npm run ios
+### Password Visibility
 
-# OR using Yarn
-yarn ios
-```
+- Tap the eye icon (👁️) next to the password field to toggle password visibility
+- This feature is available on both Login and Signup screens
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Authentication Flow
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+1. **Initial State**: App checks AsyncStorage for stored authentication
+2. **Not Authenticated**: User sees Login/Signup screens
+3. **Authentication**: User logs in or signs up
+4. **Authenticated**: User is redirected to Home screen, and session is saved to AsyncStorage
+5. **Logout**: User logs out, session is cleared, and user is redirected to Login screen
+6. **Persistence**: On app restart, stored session is restored automatically
 
-## Step 3: Modify your app
+## Data Storage
 
-Now that you have successfully run the app, let's make changes!
+- User authentication state is stored using AsyncStorage
+- User credentials are stored locally (in a production app, this should be handled by a backend API)
+- Storage keys:
+  - `@user_auth`: Current authenticated user data
+  - `@users_data`: All registered users (for demo purposes)
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Validation Rules
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Login Screen
+- Email must be in valid format
+- Password is required
+- Error message shown for invalid credentials
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Signup Screen
+- Name is required
+- Email must be in valid format
+- Password must be at least 6 characters long
+- All fields are required
+- Error message shown for validation failures
 
-## Congratulations! :tada:
+## Testing the App
 
-You've successfully run and modified your React Native App. :partying_face:
+1. **Create a new account**: Use the Signup screen to create an account
+2. **Login**: Use the credentials you just created to log in
+3. **Persistence**: Close and restart the app - you should remain logged in
+4. **Logout**: Log out and verify you're redirected to the Login screen
+5. **Error Handling**: Try logging in with incorrect credentials to see error messages
+6. **Validation**: Try submitting forms with invalid data to see validation errors
 
-### Now what?
+## Known Limitations
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- This is a demo app using local storage for authentication
+- In a production environment, authentication should be handled by a secure backend API
+- Passwords are stored in plain text (for demo purposes only)
+- No backend integration is implemented
 
-# Troubleshooting
+## Future Enhancements
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- Integration with a backend API for authentication
+- Password encryption/hashing
+- Password reset functionality
+- Social login (Google, Facebook, etc.)
+- Biometric authentication
+- Remember me functionality
+- Session timeout handling
+- Email verification
 
-# Learn More
+## Troubleshooting
 
-To learn more about React Native, take a look at the following resources:
+### Android Issues
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- **Build errors**: Clean the build folder and rebuild:
+  ```bash
+  cd android
+  ./gradlew clean
+  cd ..
+  npm run android
+  ```
+
+- **Metro bundler issues**: Clear cache:
+  ```bash
+  npm start -- --reset-cache
+  ```
+
+### iOS Issues
+
+- **Pod installation errors**: Update CocoaPods and reinstall:
+  ```bash
+  sudo gem install cocoapods
+  cd ios
+  pod deintegrate
+  pod install
+  cd ..
+  ```
+
+- **Build errors**: Clean the build folder in Xcode and rebuild
+
+## License
+
+This project is created for educational purposes.
+
+## Author
+
+Created as part of a React Native authentication assignment.
+
+## Screenshots
+
+*Note: Add screenshots or a short video demonstrating the app's functionality here*
+
